@@ -1,0 +1,41 @@
+.container{
+    display: flex;
+    justify-content: space-between;
+    gap: 5%;
+    background-color:white;
+    margin: 20px;
+}
+.Container1{
+    background: rgba(7, 50, 90);
+    padding-left:10px;
+    padding-right:10%;
+    color: white;
+}
+.img{
+    border-radius: 100%;
+    padding-left: 15%;
+    margin-top: 5%;
+}
+.partie1{ 
+    width: 140%;
+}
+.partie2{
+    font-size: 25px;
+    width: 200;
+    
+}
+body{
+    background-color: white;
+    margin: 0px;
+    padding: 0px;
+    font-size: 23px; ;
+    margin-top: 1%;
+}
+@media (max-width:768px){
+    .container{
+        flex-direction: column;
+    }
+}
+
+
+    
