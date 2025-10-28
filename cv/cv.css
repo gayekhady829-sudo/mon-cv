@@ -1,0 +1,35 @@
+.container{
+    display: flex;
+    justify-content: space-between;
+    gap: 10%;
+    background-color:white;
+    margin: 20px;
+}
+.img{
+    border-radius: 100%;
+    padding-left: 10%;
+    margin-top: 5%;
+}
+.partie1{ 
+    width: 140%;
+}
+.partie2{
+    font-size: 25px;
+    width: 200;
+    
+}
+body{
+    background-color: white;
+    margin: 0px;
+    padding: 0px;
+    font-size: 23px; ;
+    margin-top: 1%;
+}
+@media (max-width:768px){
+    .container{
+        flex-direction: column;
+    }
+}
+
+
+    
