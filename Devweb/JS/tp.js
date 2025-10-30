@@ -23,13 +23,13 @@
    //let pswd1= document.getElementById("pswd1").value;
     //alert(pswd1);
 //}
-function valider(){
-    let pswd1=document.getElementById("pswd1").value;
-    let pswse=document.getElementById("pswse").value;
-if(pswd1==pswse){
-    alert("les deux mots de passe sont indentique");
+//function valider(){
+    //let pswd1=document.getElementById("pswd1").value;
+    //let pswse=document.getElementById("pswse").value;
+//if(pswd1==pswse){
+    //alert("les deux mots de passe sont indentique");
     
-}
-else{
-   alert("veuillez taper un bon mot de passe");
-}}
+//}
+//else{
+   //alert("veuillez taper un bon mot de passe");
+//}}
