@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Test - Candidats</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+  /* reset simple */
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body { font-family: Arial, sans-serif; background: #f2f4f7; color:#222; }
+
+  /* NAV */
+  .navbar {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background: #263261;
+    color: white;
+    padding: 14px 20px;
+  }
+  .navbar ul { list-style:none; }
+  .navbar li { display:inline-block; margin-left:14px; }
+  .navbar a { color:white; text-decoration:none; }
+
+  main { padding: 30px; }
+
+  /* CONTENEUR DES CANDIDATS */
+  .candidats {
+    display: flex;                /* important : afficher */
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    padding: 20px;
+    align-items: flex-start;      /* aligne le haut des cartes */
+  }
+
+  /* Le titre doit prendre une ligne entière au-dessus */
+  .candidats > h1 {
+    flex-basis: 100% !important;  /* force la ligne entière */
+    width: 100%;
+    text-align: center !important;
+    margin-bottom: 20px;
+    margin-top: 0;
+    font-size: 28px;
+    color: #333;
+  }
+
+  /* CARTE */
+  .candidat {
+    background: #fff;
+    border-radius: 12px;
+    width: 300px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-bottom: 14px;
+  }
+
+  .candidat img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display:block;
+  }
+
+  .candidat h2 { margin-top: 12px; font-size: 20px; color:#222; }
+  .candidat p { margin: 6px 8px; color:#555; font-size: 15px; text-align:center; }
+
+  /* petit responsive */
+  @media (max-width: 700px) {
+    .candidat { width: 90%; }
+    .candidats { gap: 18px; padding: 12px; }
+  }
+</style>
+</head>
+<body>
+  <nav class="navbar">
+    <div>BIENVENUE</div>
+    <ul>
+      <li><a href="#">ACCUEIL</a></li>
+      <li><a href="#">Liste des candidats</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <div class="candidats" id="candidatlist">
+      <h1>Voici la Liste des candidats aux élections</h1>
+
+      <div class="candidat">
+        <img src="https://picsum.photos/seed/1/600/400" alt="candidat1">
+        <h2>Ousmane Sonko</h2>
+        <p>Parti : Pastef</p>
+        <p>Slogan : Don de soi pour la patrie</p>
+      </div>
+
+      <div class="candidat">
+        <img src="https://picsum.photos/seed/2/600/400" alt="candidat2">
+        <h2>Macky Sall</h2>
+        <p>Parti : APR</p>
+        <p>Slogan : Alliance pour la république</p>
+      </div>
+
+      <div class="candidat">
+        <img src="https://picsum.photos/seed/3/600/400" alt="candidat3">
+        <h2>Karim Wade</h2>
+        <p>Parti : PDS</p>
+        <p>Slogan : Les démocrates</p>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
+, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+</body>
+</html>

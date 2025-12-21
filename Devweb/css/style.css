@@ -1,5 +1,13 @@
-
-p{
-    color:black;
-    text-align:center;
+body{
+  text-align: center;
+  background-color:white;
+  padding: 20px;
+  font-size: 20px;
+}
+#photo{
+  border-radius: 100%;
+}
+button{
+    background: blue;
+    border-radius: 5px;
 }

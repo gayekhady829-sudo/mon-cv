@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion d'une élection</title>
+    <link rel="stylesheet" href="../css/style1.css">
+</head>
+<body>
+
+    <h1>Gestion d'une élection</h1>
+
+    <!-- Ajouter un candidat -->
+    <section class="card">
+        <h2>Ajouter un candidat</h2>
+        <input type="text" id="nomCandidat" placeholder="Nom du candidat">
+        <button onclick="ajouterCandidat()">Ajouter</button>
+    </section>
+
+    <!-- Voter -->
+    <section class="card">
+        <h2>Voter</h2>
+        <select id="listeCandidats"></select>
+        <button onclick="voter()">Voter</button>
+    </section>
+
+    <!-- Résultats -->
+    <section class="card">
+        <h2>Résultats</h2>
+        <ul id="resultats"></ul>
+        <h3 id="gagnant"></h3>
+    </section>
+
+    <script src="../JS/script.js"></script>
+</body>
+</html>
+
+</body>
+</html>

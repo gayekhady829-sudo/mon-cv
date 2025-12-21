@@ -1,0 +1,8 @@
+body{
+  text-align: center;
+  background-color:wheat;
+  padding: 20px;
+}
+#photo{
+  border-radius: 100%;
+}

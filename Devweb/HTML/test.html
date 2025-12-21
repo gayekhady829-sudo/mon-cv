@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Système de Vote</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #f0f0f0; padding: 20px; }
+  h1 { text-align: center; }
+  .candidat-container { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; margin-bottom: 20px; }
+  .candidat { border: 1px solid #ccc; border-radius: 8px; padding: 10px; text-align: center; background: white; width: 200px; }
+  .candidat img { width: 100px; height: 100px; border-radius: 50%; object-fit: cover; }
+  .vote-section { text-align: center; margin-bottom: 20px; }
+  .results { margin-top: 20px; text-align: center; }
+  .winner { margin-top: 20px; text-align: center; border: 2px solid green; padding: 10px; background: #e0ffe0; border-radius: 8px; }
+</style>
+</head>
+<body>
+
+<h1>Élection des candidats</h1>
+
+<!-- Formulaire pour nom et prénom -->
+<div class="vote-section" id="form-section">
+  <p>Entrez vos informations pour voter :</p>
+  <input type="text" id="prenom" placeholder="Prénom">
+  <input type="text" id="nom" placeholder="Nom">
+  <button onclick="demarrerVote()">Commencer à voter</button>
+</div>
+
+<!-- Liste des candidats -->
+<div class="candidat-container" id="candidat-container"></div>
+
+<!-- Résultats -->
+<div class="results" id="results"></div>
+
+<!-- Gagnant -->
+<div class="winner" id="winner"></div>
+
+<script>
+// ✅ Liste des candidats
+const candidats = [
+  { nom: "Sonko", prenom: "Ousmane", parti: "PASTEF", slogan: "La patrie avant tout", photo: "https://via.placeholder.com/100/0000FF/ffffff?text=O.Sonko", votes: 0 },
+  { nom: "Wade", prenom: "Abdoulaye", parti: "PDS", slogan: "Pour un Sénégal meilleur", photo: "https://via.placeholder.com/100/FF0000/ffffff?text=A.Wade", votes: 0 },
+  { nom: "Sall", prenom: "Macky", parti: "APR", slogan: "Ensemble vers le progrès", photo: "https://via.placeholder.com/100/00FF00/ffffff?text=M.Sall", votes: 0 }
+];
+
+// ✅ Liste des électeurs qui ont déjà voté
+const electeurs = new Set();
+
+// Afficher les candidats
+function afficherCandidats() {
+  const container = document.getElementById("candidat-container");
+  container.innerHTML = "";
+  candidats.forEach((c, index) => {
+    const div = document.createElement("div");
+    div.className = "candidat";
+    div.innerHTML = `
+      <img src="${c.photo}" alt="${c.prenom} ${c.nom}">
+      <h3>${c.prenom} ${c.nom}</h3>
+      <p><strong>Parti :</strong> ${c.parti}</p>
+      <p><em>${c.slogan}</em></p>
+      <button onclick="voter(${index})">Voter</button>
+    `;
+    container.appendChild(div);
+  });
+}
+
+// Vérifier les informations de l'électeur avant de voter
+let currentElecteur = "";
+function demarrerVote() {
+  const prenom = document.getElementById("prenom").value.trim();
+  const nom = document.getElementById("nom").value.trim();
+  if (!prenom || !nom) {
+    alert("Veuillez entrer votre prénom et nom.");
+    return;
+  }
+  currentElecteur = prenom.toLowerCase() + " " + nom.toLowerCase();
+  if (electeurs.has(currentElecteur)) {
+    alert("Vous avez déjà voté !");
+    return;
+  }
+  document.getElementById("form-section").style.display = "none";
+  afficherCandidats();
+}
+
+// Voter pour un candidat
+function voter(index) {
+  if (!currentElecteur) {
+    alert("Veuillez entrer vos informations avant de voter.");
+    return;
+  }
+  if (electeurs.has(currentElecteur)) {
+    alert("Vous avez déjà voté !");
+    return;
+  }
+  candidats[index].votes++;
+  electeurs.add(currentElecteur);
+  afficherResultats();
+  alert("Merci pour votre vote !");
+}
+
+// Afficher les résultats
+function afficherResultats() {
+  const totalVotes = candidats.reduce((sum, c) => sum + c.votes, 0);
+  let html = "<h2>Résultats :</h2>";
+  candidats.forEach(c => {
+    const pourcentage = totalVotes === 0 ? 0 : ((c.votes / totalVotes) * 100).toFixed(2);
+    html += `<p>${c.prenom} ${c.nom} : ${pourcentage}% (${c.votes} votes)</p>`;
+  });
+  document.getElementById("results").innerHTML = html;
+
+  // Trouver le gagnant si votes > 0
+  if (totalVotes > 0) {
+    const winner = candidats.reduce((prev, current) => (current.votes > prev.votes ? current : prev));
+    document.getElementById("winner").innerHTML = `
+      <h2>Félicitations à ${winner.prenom} ${winner.nom} !</h2>
+      <img src="${winner.photo}" alt="${winner.prenom}" style="width:120px;height:120px;border-radius:50%;">
+      <p><strong>Slogan :</strong> ${winner.slogan}</p>
+    `;
+  }
+}
+</script>
+
+</body>
+</html>
+
+</body>
+</html>
